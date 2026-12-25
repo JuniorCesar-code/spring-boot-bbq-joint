@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BBQ Joint - Order</title>
+</head>
+<body>
+  <h1>Place an order</h1>
+
+  <!-- th:object connects the form to the OrderForm class.
+       th:field="*{name}" connects an input to the field "name" in OrderForm. -->
+  <form th:action="@{/orders/place}" th:object="${orderForm}" method="post">
+    <p>
+      <label for="name">Your name</label>
+      <input type="text" th:field="*{name}" required>
+    </p>
+
+    <p>
+      <label for="drinkId">Drink</label>
+      <select th:field="*{drinkId}" required>
+        <option value="">Choose a drink</option>
+        <option th:each="drink : ${drinks}"
+                th:value="${drink.id}"
+                th:text="${drink.name + ' (' + drink.price + ')'}">Lemonade (5)</option>
+      </select>
+    </p>
+
+    <p>
+      <label for="foodId">Food</label>
+      <select th:field="*{foodId}" required>
+        <option value="">Choose a food</option>
+        <option th:each="food : ${foods}"
+                th:value="${food.id}"
+                th:text="${food.name + ' (' + food.price + ')'}">Ribs (20)</option>
+      </select>
+    </p>
+
+    <button type="submit">Order now</button>
+  </form>
+
+  <p><a th:href="@{/}">Back to the menu</a></p>
+</body>
+</html>

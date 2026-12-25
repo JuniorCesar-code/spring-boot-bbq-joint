@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BBQ Joint</title>
+</head>
+<body>
+  <h1>Welcome to the BBQ Joint</h1>
+
+  <h2>Menu</h2>
+
+  <!-- "menuItems" comes from HomeController -->
+  <p th:if="${#lists.isEmpty(menuItems)}">The menu is empty.</p>
+
+  <table th:unless="${#lists.isEmpty(menuItems)}">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Type</th>
+        <th>Price</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- th:each repeats this row for every menu item -->
+      <tr th:each="item : ${menuItems}">
+        <td th:text="${item.name}">Ribs</td>
+        <td th:text="${item.drink} ? 'Drink' : 'Food'">Food</td>
+        <td th:text="${item.price}">20</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p><a th:href="@{/orders}">Place an order</a></p>
+</body>
+</html>

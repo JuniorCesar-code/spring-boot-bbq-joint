@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BBQ Joint - Order placed</title>
+</head>
+<body>
+  <h1>Thank you for your order!</h1>
+
+  <!-- "order" and "total" come from OrderController -->
+  <ul>
+    <li>Name: <span th:text="${order.name}">Anna</span></li>
+    <li>Drink: <span th:text="${order.drink.name}">Lemonade</span></li>
+    <li>Food: <span th:text="${order.food.name}">Ribs</span></li>
+    <li>Total: <span th:text="${total}">25</span></li>
+  </ul>
+
+  <p><a th:href="@{/}">Back to the menu</a></p>
+</body>
+</html>
